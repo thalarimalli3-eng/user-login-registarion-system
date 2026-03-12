@@ -1,0 +1,51 @@
+/* ── Global ────────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* ── Card hover lift ───────────────────────────── */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10) !important;
+}
+
+/* ── Forms ─────────────────────────────────────── */
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,.15);
+}
+
+.form-control-lg {
+  border-radius: 0.6rem;
+}
+
+/* ── Navbar ────────────────────────────────────── */
+.navbar {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* ── Auth icon pulse ───────────────────────────── */
+.auth-icon i {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* ── Badges ────────────────────────────────────── */
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ── Footer ────────────────────────────────────── */
+footer {
+  font-size: 0.85rem;
+}

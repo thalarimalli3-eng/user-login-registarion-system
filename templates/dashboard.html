@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – AuthApp{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Banner -->
+<div class="card border-0 rounded-4 shadow-sm mb-4"
+     style="background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);">
+  <div class="card-body p-4 text-white">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <h4 class="fw-bold mb-1">
+          <i class="bi bi-hand-wave me-2"></i>Hello, {{ user['username'] }}!
+        </h4>
+        <p class="mb-0 opacity-75">Welcome to your protected dashboard.</p>
+      </div>
+      <div class="text-end">
+        <div class="bg-white bg-opacity-25 rounded-3 px-3 py-2">
+          <small class="d-block opacity-75">Member since</small>
+          <strong>{{ user['created'][:10] }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-body text-center p-4">
+        <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:56px;height:56px;">
+          <i class="bi bi-person-check-fill text-primary fs-4"></i>
+        </div>
+        <h5 class="fw-bold text-primary mb-1">Active</h5>
+        <small class="text-muted">Account Status</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-body text-center p-4">
+        <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:56px;height:56px;">
+          <i class="bi bi-shield-check-fill text-success fs-4"></i>
+        </div>
+        <h5 class="fw-bold text-success mb-1">Secure</h5>
+        <small class="text-muted">Password Hashed</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-body text-center p-4">
+        <div class="rounded-circle bg-warning bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:56px;height:56px;">
+          <i class="bi bi-cookie text-warning fs-4"></i>
+        </div>
+        <h5 class="fw-bold text-warning mb-1">Active</h5>
+        <small class="text-muted">Session Cookie</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-body text-center p-4">
+        <div class="rounded-circle bg-info bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:56px;height:56px;">
+          <i class="bi bi-database-fill text-info fs-4"></i>
+        </div>
+        <h5 class="fw-bold text-info mb-1">SQLite</h5>
+        <small class="text-muted">Database</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Info Section -->
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-header bg-transparent border-0 pt-4 px-4">
+        <h6 class="fw-bold mb-0"><i class="bi bi-info-circle-fill text-primary me-2"></i>Your Account Info</h6>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="text-muted"><i class="bi bi-person me-2"></i>Username</span>
+            <strong>{{ user['username'] }}</strong>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="text-muted"><i class="bi bi-envelope me-2"></i>Email</span>
+            <strong>{{ user['email'] }}</strong>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="text-muted"><i class="bi bi-hash me-2"></i>User ID</span>
+            <strong>#{{ user['id'] }}</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 rounded-4 shadow-sm h-100">
+      <div class="card-header bg-transparent border-0 pt-4 px-4">
+        <h6 class="fw-bold mb-0"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Concepts Learned</h6>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge bg-primary rounded-pill px-3 py-2">Password Hashing</span>
+          <span class="badge bg-success rounded-pill px-3 py-2">Session Management</span>
+          <span class="badge bg-info rounded-pill px-3 py-2">SQLite DB</span>
+          <span class="badge bg-warning text-dark rounded-pill px-3 py-2">CSRF Protection</span>
+          <span class="badge bg-danger rounded-pill px-3 py-2">Auth Decorator</span>
+          <span class="badge bg-secondary rounded-pill px-3 py-2">REST Routes</span>
+          <span class="badge bg-dark rounded-pill px-3 py-2">Flash Messages</span>
+          <span class="badge bg-primary bg-opacity-50 rounded-pill px-3 py-2">Jinja2 Templates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

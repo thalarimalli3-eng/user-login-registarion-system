@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Profile – AuthApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card border-0 rounded-4 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+
+        <div class="text-center mb-4">
+          <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center mb-3"
+               style="width:80px;height:80px;">
+            <i class="bi bi-person-fill text-primary" style="font-size:2.5rem;"></i>
+          </div>
+          <h4 class="fw-bold">{{ user['username'] }}</h4>
+          <p class="text-muted mb-0">{{ user['email'] }}</p>
+        </div>
+
+        <hr/>
+
+        <table class="table table-borderless">
+          <tbody>
+            <tr>
+              <td class="text-muted fw-semibold"><i class="bi bi-hash me-1"></i>User ID</td>
+              <td><span class="badge bg-primary">#{{ user['id'] }}</span></td>
+            </tr>
+            <tr>
+              <td class="text-muted fw-semibold"><i class="bi bi-person me-1"></i>Username</td>
+              <td>{{ user['username'] }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted fw-semibold"><i class="bi bi-envelope me-1"></i>Email</td>
+              <td>{{ user['email'] }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted fw-semibold"><i class="bi bi-calendar me-1"></i>Joined</td>
+              <td>{{ user['created'][:10] }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted fw-semibold"><i class="bi bi-shield-check me-1"></i>Password</td>
+              <td><span class="badge bg-success">Hashed (Werkzeug)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="d-grid mt-3">
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary rounded-3">
+            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
